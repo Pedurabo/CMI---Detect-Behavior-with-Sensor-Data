@@ -1,0 +1,114 @@
+# Configuration file for CMI - Detect Behavior with Sensor Data competition
+
+# Data paths
+data:
+  train_path: "data/train.csv"
+  test_path: "data/test.csv"
+  sample_submission_path: "data/sample_submission.csv"
+  output_dir: "results"
+
+# Feature engineering
+features:
+  # Statistical features
+  extract_statistical: true
+  extract_frequency: true
+  extract_imu_specific: true
+  extract_thermopile: true
+  extract_tof: true
+  extract_cross_sensor: true
+  
+  # Feature selection
+  feature_selection: true
+  max_features: 1000
+  correlation_threshold: 0.95
+
+# Model training
+model:
+  # Model types to train
+  models_to_train:
+    - "random_forest"
+    - "xgboost"
+    - "lightgbm"
+    - "catboost"
+    - "svm"
+    - "logistic_regression"
+  
+  # Training parameters
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  
+  # Hyperparameter tuning
+  tune_hyperparameters: false
+  n_jobs: -1
+
+# Evaluation
+evaluation:
+  # Metrics
+  calculate_binary_f1: true
+  calculate_macro_f1: true
+  calculate_final_score: true
+  
+  # Cross-validation
+  use_cross_validation: true
+  cv_folds: 5
+  
+  # Error analysis
+  analyze_errors: true
+  plot_confusion_matrix: true
+
+# Visualization
+visualization:
+  # Plots to generate
+  plot_gesture_distribution: true
+  plot_sensor_data_samples: true
+  plot_feature_importance: true
+  plot_confusion_matrix: true
+  
+  # Plot settings
+  save_plots: true
+  plot_dpi: 300
+  plot_format: "png"
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "results/training.log"
+  console_output: true
+
+# Submission
+submission:
+  # Output files
+  submission_file: "results/submission.csv"
+  model_file: "models/best_model.pkl"
+  
+  # Validation
+  validate_predictions: true
+  check_gesture_names: true
+
+# Competition specific
+competition:
+  # Gesture categories will be discovered from data
+  # Expected: 8 BFRB-like gestures and 10 non-BFRB-like gestures
+  
+  # Body positions (orientations)
+  orientations:
+    - "sitting"
+    - "sitting_leaning_forward"
+    - "lying_on_back"
+    - "lying_on_side"
+
+# Advanced settings
+advanced:
+  # Memory optimization
+  optimize_memory: true
+  reduce_precision: true
+  
+  # Parallel processing
+  use_multiprocessing: true
+  n_jobs: -1
+  
+  # Model ensemble
+  use_ensemble: false
+  ensemble_method: "voting"
+  ensemble_weights: null  # Will be set automatically
